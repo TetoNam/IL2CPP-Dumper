@@ -22,14 +22,6 @@ namespace Il2CppDumper
         public Metadata(Stream stream) : base(stream)
         {
             pMetadataHdr = ReadClass<Il2CppGlobalMetadataHeader>();
-            if (pMetadataHdr.sanity != 0xFAB11BAF)
-            {
-                throw new Exception("ERROR: Metadata file supplied is not valid metadata file.");
-            }
-            if (pMetadataHdr.version != 21 && pMetadataHdr.version != 22)
-            {
-                throw new Exception($"ERROR: Metadata file supplied is not a supported version[{pMetadataHdr.version}].");
-            }
             uiImageCount = pMetadataHdr.imagesCount / MySizeOf(typeof(Il2CppImageDefinition));
             uiNumTypes = pMetadataHdr.typeDefinitionsCount / MySizeOf(typeof(Il2CppTypeDefinition));
             imageDefs = ReadClassArray<Il2CppImageDefinition>(pMetadataHdr.imagesOffset, uiImageCount);
