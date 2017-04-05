@@ -9,7 +9,7 @@ namespace Il2CppDumper
     public class Il2CppCodeRegistration
     {
         public uint methodPointersCount;
-        public uint pmethodPointers;
+        public uint methodPointers;
         public uint delegateWrappersFromNativeToManagedCount;
         public uint delegateWrappersFromNativeToManaged; // note the double indirection to handle different calling conventions
         public uint delegateWrappersFromManagedToNativeCount;
@@ -23,12 +23,9 @@ namespace Il2CppDumper
         public uint invokerPointersCount;
         public uint invokerPointers;
         public int customAttributeCount;
-        public uint pcustomAttributeGenerators;
+        public uint customAttributeGenerators;
         public int guidCount;
         public uint guids; // Il2CppGuid
-
-        public uint[] methodPointers { get; set; }
-        public uint[] customAttributeGenerators { get; set; }
     }
 
     class Il2CppMetadataRegistration
@@ -40,21 +37,17 @@ namespace Il2CppDumper
         public int genericMethodTableCount;
         public uint genericMethodTable; // Il2CppGenericMethodFunctionsDefinitions
         public int typesCount;
-        public uint ptypes;
+        public uint types;
         public int methodSpecsCount;
         public uint methodSpecs;
 
         public int fieldOffsetsCount;
-        public uint pfieldOffsets;
+        public uint fieldOffsets;
 
         public int typeDefinitionsSizesCount;
         public uint typeDefinitionsSizes;
         public uint metadataUsagesCount;
         public uint metadataUsages;
-
-        public int[] fieldOffsets { get; set; }
-
-        public Il2CppType[] types { get; set; }
     }
 
     public enum Il2CppTypeEnum
