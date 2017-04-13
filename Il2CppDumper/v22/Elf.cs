@@ -4,7 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 
-namespace Il2CppDumper.v16
+namespace Il2CppDumper.v22
 {
     class Elf : Il2Cpp
     {
@@ -55,11 +55,9 @@ namespace Il2CppDumper.v16
             return uiAddr - (program_header_table.p_vaddr - program_header_table.p_offset);
         }
 
-        //TODO 需要验证
         public override bool Auto()
         {
-            throw new NotSupportedException("Auto no supported");
-            /*//取.dynamic
+            //取.dynamic
             var dynamic = new elf_32_shdr();
             var PT_DYNAMIC = program_table_element.First(x => x.p_type == 2u);
             dynamic.sh_offset = PT_DYNAMIC.p_offset;
@@ -147,7 +145,7 @@ namespace Il2CppDumper.v16
             {
                 Console.WriteLine("ERROR: Unable to get GOT form PT_DYNAMIC.");
             }
-            return false;*/
+            return false;
         }
     }
 }
