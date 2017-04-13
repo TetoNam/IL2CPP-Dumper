@@ -25,7 +25,7 @@ namespace Il2CppDumper.v23
                     goto case 0xFEEDFACE;
                 case 0xCAFEBABE:
                 case 0xBEBAFECA:
-                    Console.Write("WARNING: fat macho will only dump the first object file.");
+                    Console.WriteLine("WARNING: fat macho will only dump the first object file.");
                     var fat = new MachoFat(new MemoryStream(il2cppfile));
                     il2cppfile = fat.GetFirstMacho();
                     var magic = fat.GetFirstMachoMagic();
