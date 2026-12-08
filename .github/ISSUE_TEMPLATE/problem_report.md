@@ -1,18 +1,21 @@
 ---
-name: Problem report
-about: Problem report
+name: 버그 신고 (Bug report)
+about: 안 되는 기능이나 잘못된 결과를 알려 주세요
 title: ''
-labels: ''
+labels: bug
 assignees: ''
 
 ---
 
-Note: if you do not provide all of the following information I will directly ignore and close this issue
+**게임 파일, 세이브 파일, 세이브 키는 올리지 마세요.** 아래 정보만 있으면 됩니다.
 
-- Il2CppDumper version
+- 프로그램 버전(커밋 또는 받은 날짜):
+- Unity 버전 (창 제목에 나옴, 예: `Unity 2022.3.21f1`):
+- 메타데이터 버전 (창 제목의 `v…`):
+- 게임 실행 파일: 32비트 / 64비트
+- 쓴 기능: 분석 / 문자열·번역 수정 / 코드 수정 / 세이브 편집 / 실행 중 편집 / 명령줄
+- 무엇을 했나요 (순서대로):
+- 어떻게 됐나요 (화면에 나온 오류 문구를 그대로 붙여 주세요):
+- 어떻게 되기를 기대했나요:
 
-- Target Unity version (optional)
-
-- Describe the issue
-
-- Upload executable file and global-metadata.dat
+세이브 편집 문제라면 `game-profile.json`에서 `key` 부분을 지운 나머지를 붙여 주세요.

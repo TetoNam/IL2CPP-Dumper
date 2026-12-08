@@ -1,0 +1,38 @@
+<Window x:Class="Il2CppDumper.Gui.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="설정" SizeToContent="WidthAndHeight" ResizeMode="NoResize" WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+    <StackPanel Margin="20" MinWidth="360">
+        <TextBlock Text="dump.cs에 넣을 내용" FontWeight="SemiBold" Margin="0,0,0,6" />
+        <CheckBox Content="메서드" IsChecked="{Binding DumpMethod}" />
+        <CheckBox Content="필드" IsChecked="{Binding DumpField}" />
+        <CheckBox Content="프로퍼티" IsChecked="{Binding DumpProperty}" />
+        <CheckBox Content="속성(attribute)" IsChecked="{Binding DumpAttribute}" />
+        <CheckBox Content="필드 오프셋" IsChecked="{Binding DumpFieldOffset}" />
+        <CheckBox Content="메서드 주소" IsChecked="{Binding DumpMethodOffset}" />
+        <CheckBox Content="TypeDefIndex" IsChecked="{Binding DumpTypeDefIndex}" />
+
+        <TextBlock Text="함께 만들 파일" FontWeight="SemiBold" Margin="0,12,0,6" />
+        <CheckBox Content="script.json / il2cpp.h / stringliteral.json" IsChecked="{Binding GenerateStruct}" />
+        <CheckBox Content="DummyDll" IsChecked="{Binding GenerateDummyDll}" />
+        <CheckBox Content="DummyDll에 토큰 표시" IsChecked="{Binding DummyDllAddToken}" Margin="20,0,0,0" />
+
+        <Expander Header="고급" Margin="0,12,0,0">
+            <StackPanel Margin="0,6,0,0">
+                <CheckBox Content="il2cpp 버전 강제 지정" IsChecked="{Binding ForceIl2CppVersion}" />
+                <DockPanel Margin="20,4,0,4">
+                    <TextBlock Text="버전" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <TextBox Text="{Binding ForceVersion}" Width="80" HorizontalAlignment="Left" />
+                </DockPanel>
+                <CheckBox Content="메모리 덤프로 처리 (ForceDump)" IsChecked="{Binding ForceDump}" />
+                <CheckBox Content="포인터 재배치 안 함 (NoRedirectedPointer)" IsChecked="{Binding NoRedirectedPointer}" />
+            </StackPanel>
+        </Expander>
+
+        <TextBlock Text="바뀐 설정은 다음 덤프부터 적용됩니다." Opacity="0.7" Margin="0,12,0,0" />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button Content="저장" IsDefault="True" Click="OnSave" MinWidth="80" Margin="0,0,8,0" />
+            <Button Content="취소" IsCancel="True" MinWidth="80" />
+        </StackPanel>
+    </StackPanel>
+</Window>

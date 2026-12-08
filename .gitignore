@@ -361,3 +361,7 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+# Local IL2CPP game samples (game files and derived baselines are never committed)
+/samples/
+# Tests that name a real game's classes and values (kept on this machine only)
+/Il2CppDumper.Tests/Local/

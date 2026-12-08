@@ -1,0 +1,27 @@
+<Application x:Class="Il2CppDumper.Gui.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Il2CppDumper.Gui"
+             ThemeMode="System"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <local:HexConverter x:Key="Hex" />
+        <local:NullToCollapsedConverter x:Key="NullToCollapsed" />
+        <local:EmptyToCollapsedConverter x:Key="EmptyToCollapsed" />
+        <local:ScreenToVisibilityConverter x:Key="ScreenVisible" />
+        <local:StageTextConverter x:Key="StageText" />
+        <local:HitKindTextConverter x:Key="HitKindText" />
+        <local:MemberKindTextConverter x:Key="MemberKindText" />
+        <local:RefTextConverter x:Key="RefText" />
+        <local:BoolToVisibleConverter x:Key="BoolVisible" />
+        <local:IndentConverter x:Key="Indent" />
+        <local:BytesToImageConverter x:Key="BytesImage" />
+        <FontFamily x:Key="Mono">Cascadia Mono, Consolas</FontFamily>
+        <!-- Dense rows for code, members and search results (the Fluent default is tall). -->
+        <Style x:Key="CompactItem" TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+            <Setter Property="Padding" Value="6,1" />
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="Margin" Value="0" />
+        </Style>
+    </Application.Resources>
+</Application>

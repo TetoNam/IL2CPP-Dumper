@@ -1,0 +1,9 @@
+Library/
+Temp/
+Logs/
+UserSettings/
+obj/
+*.csproj
+*.sln
+Assets/Fixture/Main.unity
+Assets/Fixture/Main.unity.meta
